@@ -1,0 +1,11 @@
+# Local operating-system files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Development-only test dependencies
+node_modules/
+.qa/node_modules/

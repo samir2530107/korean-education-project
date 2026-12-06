@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive research dashboard examining the achievements, well-being costs and unequal opportunities of South Korea’s competitive education system.">
+  <meta name="theme-color" content="#f4f2ec">
+  <title>The Cost of Academic Success — Research Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="engagement.css">
+  <script src="script.js" defer></script>
+  <script src="engagement.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the current topic</a>
+
+  <div class="app-shell">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Topic navigation">
+      <div class="sidebar-head">
+        <a class="brand" href="#/overview" aria-label="The Cost of Academic Success — dashboard home">
+          <span class="brand-mark" aria-hidden="true">韓</span>
+          <span class="brand-text">Cost of Academic<br><strong>Success</strong><small>Research dashboard · 2026</small></span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <p class="nav-group">Start here</p>
+        <a href="#/overview" data-nav="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="#/question" data-nav="question">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.1-2.5 3.9"/><circle cx="12" cy="17.4" r=".6" fill="currentColor" stroke="none"/></svg>
+          <span>Research Question</span>
+        </a>
+
+        <p class="nav-group">The evidence</p>
+        <a href="#/history" data-nav="history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+          <span>History &amp; Culture</span>
+        </a>
+        <a href="#/achievement" data-nav="achievement">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5.5-5.5 3.5 3.5L21 6"/><path d="M15.5 6H21v5.5"/></svg>
+          <span>Academic Achievement</span>
+        </a>
+        <a href="#/private" data-nav="private">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5H10a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8.5"/><path d="M12 6.5v11"/></svg>
+          <span>Private Education</span>
+        </a>
+        <a href="#/wellbeing" data-nav="wellbeing">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.7-7.5-10A4.5 4.5 0 0 1 12 7.6 4.5 4.5 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg>
+          <span>Student Well-being</span>
+        </a>
+        <a href="#/inequality" data-nav="inequality">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16"/><path d="M5 8h14"/><path d="M5 8l-2.5 5.5a3 3 0 0 0 5 0L5 8z"/><path d="M19 8l-2.5 5.5a3 3 0 0 0 5 0L19 8z"/></svg>
+          <span>Inequality</span>
+        </a>
+        <a href="#/balance" data-nav="balance">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4.5" height="8" rx="1"/><rect x="10" y="6" width="4.5" height="14" rx="1"/><rect x="16" y="9" width="4.5" height="11" rx="1"/></svg>
+          <span>Balance Sheet</span>
+        </a>
+
+        <p class="nav-group">Outlook</p>
+        <a href="#/reform" data-nav="reform">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
+          <span>Reform &amp; Policy</span>
+        </a>
+        <a href="#/media" data-nav="media">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 9.5l5 2.5-5 2.5v-5z"/></svg>
+          <span>Video Evidence</span>
+        </a>
+        <a href="#/conclusion" data-nav="conclusion">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-1.8 3.5L16 11H5"/></svg>
+          <span>Conclusion</span>
+        </a>
+
+        <p class="nav-group">Participate</p>
+        <a href="#/engage" data-nav="engage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5l2.4 2.4L16 9.3"/><circle cx="12" cy="12" r="9"/><path d="M7 4.8 5.5 3M17 4.8 18.5 3"/></svg>
+          <span>Your Turn · Quiz &amp; Priorities</span>
+        </a>
+
+        <p class="nav-group">Reference</p>
+        <a href="#/sources" data-nav="sources">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg>
+          <span>Sources &amp; Method</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="explore-progress">
+          <div class="explore-progress-head">
+            <span>Your exploration</span>
+            <strong id="explore-count">0 / 12</strong>
+          </div>
+          <div class="explore-track" id="exploration-progress" role="progressbar" aria-label="Topics explored" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+            <span id="explore-bar"></span>
+          </div>
+          <p id="explore-status">Visit topics to track your progress.</p>
+          <button class="sidebar-reset" id="reset-progress" type="button" hidden>Reset progress</button>
+        </div>
+        <a class="essay-button" href="essay.html">Read the full essay <span aria-hidden="true">↗</span></a>
+        <p>15 inspected sources · MLA 9<br>Verified 4 December 2026</p>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- ============ Main column ============ -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-label="Reading progress in this topic" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        <button class="hamburger" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+          <span class="hamburger-box" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="hamburger-label">Menu</span>
+        </button>
+        <div class="topbar-title">
+          <p class="topbar-eyebrow" id="topbar-eyebrow">The Cost of Academic Success</p>
+          <h1 id="topbar-title">Project overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="search-toggle" id="search-open" type="button" aria-label="Search this project" aria-haspopup="dialog" title="Search this project (Ctrl or Command + K)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <span>Search</span>
+          </button>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" title="Switch between light and dark theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+            <span id="theme-label">Dark</span>
+          </button>
+          <a class="topbar-essay" href="essay.html">Essay <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <main id="main">
+        <!-- ================= OVERVIEW ================= -->
+        <section class="view" id="view-overview" data-view="overview" data-title="Project overview" data-eyebrow="The Cost of Academic Success · Korean Culture final project" aria-labelledby="overview-h">
+          <div class="overview-hero card">
+            <div class="overview-hero-copy">
+              <p class="eyebrow">Korean Culture · Final research project</p>
+              <h2 id="overview-h">Does South Korea’s pursuit of academic excellence come at the expense of students’ well-being and equal educational opportunities?</h2>
+              <p class="standfirst">This dashboard presents the full investigation: verified statistics, an interactive policy timeline, the human-cost evidence, the inequality data, both sides of the argument, reform options and the sourced video record. Every figure can be traced to an opened original source.</p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#/question">Start with the question <span aria-hidden="true">→</span></a>
+                <a class="button button-ghost" href="#/media">Watch the video evidence <span aria-hidden="true">▶</span></a>
+              </div>
+            </div>
+            <div class="verdict-chip" role="group" aria-label="Research finding">
+              <span>Research finding</span>
+              <strong>A qualified yes</strong>
+              <p>Real achievement, real costs — and costs that fall unevenly. Neither universal misery nor a tutoring illusion.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid" aria-label="Headline indicators">
+            <a class="card stat-card" href="#/achievement">
+              <p class="stat-label">PISA mathematics · Korea</p>
+              <p class="stat-value">527</p>
+              <p class="stat-context">2022 mean score · OECD average: 472</p>
+              <p class="stat-source">OECD, PISA 2022 country note · S1</p>
+            </a>
+            <a class="card stat-card" href="#/achievement">
+              <p class="stat-label">Tertiary attainment, ages 25–34</p>
+              <p class="stat-value">71%</p>
+              <p class="stat-context">Highest in the OECD · average: 48%</p>
+              <p class="stat-source">OECD, Education at a Glance 2025 · S2</p>
+            </a>
+            <a class="card stat-card" href="#/private">
+              <p class="stat-label">Private education spending</p>
+              <p class="stat-value">₩27.5tn</p>
+              <p class="stat-context">2025 total · −5.7% from the 2024 record of ₩29.2tn</p>
+              <p class="stat-source">MODS / Statistics Korea surveys · S3, S4</p>
+            </a>
+            <a class="card stat-card" href="#/private">
+              <p class="stat-label">Monthly spend per participant</p>
+              <p class="stat-value">₩604k</p>
+              <p class="stat-context">2025 record, even as participation fell to 75.7%</p>
+              <p class="stat-source">Ministry of Data and Statistics 2025 · S4</p>
+            </a>
+            <a class="card stat-card" href="#/wellbeing">
+              <p class="stat-label">Girls reporting high stress</p>
+              <p class="stat-value">50.3%</p>
+              <p class="stat-context">2025 national youth survey · boys: 32.9%</p>
+              <p class="stat-source">KDCA, 2025 Youth Risk Behavior Survey · S5</p>
+            </a>
+            <a class="card stat-card" href="#/inequality">
+              <p class="stat-label">High ÷ low income tutoring spend</p>
+              <p class="stat-value">3.4×</p>
+              <p class="stat-context">₩662k vs. ₩192k per student monthly, 2025</p>
+              <p class="stat-source">Ministry of Data and Statistics 2025 · S4</p>
+            </a>
+          </div>
+          <p class="grid-note">Six indicators, six different populations and years — read each in its own topic, never as one composite index.</p>
+
+          <h3 class="view-subheading">Explore the investigation</h3>
+          <div class="topic-grid" aria-label="Topic shortcuts">
+            <a class="card topic-tile" href="#/question"><strong>01 · Research Question</strong><span>The question, the finding and the refined thesis.</span></a>
+            <a class="card topic-tile" href="#/history"><strong>02 · History &amp; Culture</strong><span>Interactive timeline: how competition became institutional.</span></a>
+            <a class="card topic-tile" href="#/achievement"><strong>03 · Academic Achievement</strong><span>PISA results, proficiency and attainment data.</span></a>
+            <a class="card topic-tile" href="#/private"><strong>04 · Private Education</strong><span>Spending, participation and hours — with selectors.</span></a>
+            <a class="card topic-tile" href="#/wellbeing"><strong>05 · Student Well-being</strong><span>Stress, sleep and depressive symptoms; what is and is not proven.</span></a>
+            <a class="card topic-tile" href="#/inequality"><strong>06 · Inequality</strong><span>The income gap in preparation and the 97-point PISA gap.</span></a>
+            <a class="card topic-tile" href="#/balance"><strong>07 · Balance Sheet</strong><span>Compare the achievement and well-being evidence side by side.</span></a>
+            <a class="card topic-tile" href="#/reform"><strong>08 · Reform &amp; Policy</strong><span>Existing ministry measures and this project’s recommendations.</span></a>
+            <a class="card topic-tile" href="#/media"><strong>09 · Video Evidence</strong><span>Three verified broadcaster videos, fully sourced.</span></a>
+            <a class="card topic-tile" href="#/conclusion"><strong>10 · Conclusion</strong><span>The qualified yes, stated precisely.</span></a>
+            <a class="card topic-tile topic-tile-engage" href="#/engage"><strong>11 · Your Turn</strong><span>Take the evidence quiz, set three reform priorities and download your own brief.</span></a>
+            <a class="card topic-tile" href="#/sources"><strong>12 · Sources &amp; Method</strong><span>15 records, filters, methodology notes and research files.</span></a>
+            <a class="card topic-tile topic-tile-essay" href="essay.html"><strong>Full essay ↗</strong><span>The 1,194-word argumentative essay with MLA 9 Works Cited.</span></a>
+          </div>
+
+          <div class="card provenance-strip">
+            <p><strong>Provenance.</strong> 12 research sources (official statistics, policy documents, peer-reviewed studies, scholarly history) plus 3 verified broadcaster videos. Every original was opened and recorded before drafting; search snippets were not treated as verification. Association is never rewritten as causation.</p>
+            <a class="text-link" href="#/sources">Inspect sources &amp; methodology →</a>
+          </div>
+        </section>
+
+        <!-- ================= QUESTION ================= -->
+        <section class="view" id="view-question" data-view="question" data-title="Research question" data-eyebrow="01 · The central question" aria-labelledby="question-h" hidden>
+          <div class="view-head">
+            <h2 id="question-h">The question, the finding and the thesis</h2>
+            <p class="view-lede">The project asks one question and answers it with evidence that is allowed to complicate the answer.</p>
+          </div>
+
+          <div class="card question-card">
+            <p class="eyebrow">Research question</p>
+            <blockquote>Does South Korea’s pursuit of academic excellence come at the expense of students’ well-being and equal educational opportunities?</blockquote>
+          </div>
+
+          <div class="grid-2">
+            <div class="card verdict-card">
+              <p class="eyebrow">Research finding</p>
+              <strong class="verdict-big">A qualified yes.</strong>
+              <p>The costs are substantial, but neither universal nor proven to flow from one examination alone.</p>
+              <a class="text-link" href="#/balance">See both sides on the balance sheet →</a>
+            </div>
+            <div class="card thesis-card">
+              <p class="eyebrow">Refined thesis</p>
+              <p>South Korea’s examination-centred system has sustained exceptional aggregate learning outcomes. Yet privately financed preparation shapes access to educational support, while extended learning routines place pressure on students’ time and well-being. Achievement and well-being are not inherently incompatible; the problem is a success measure that treats scores as sufficient while leaving distribution and daily experience outside the frame.</p>
+              <a class="text-link" href="essay.html">Read the full argument in the essay ↗</a>
+            </div>
+          </div>
+
+          <h3 class="view-subheading">Three propositions structure the evidence</h3>
+          <div class="grid-3">
+            <div class="card proposition-card"><span class="proposition-number">I</span><h4>Achievement is real</h4><p>High PISA scores, broad baseline proficiency and mass tertiary attainment cannot be dismissed as a tutoring illusion.</p><a class="text-link" href="#/achievement">Evidence →</a></div>
+            <div class="card proposition-card"><span class="proposition-number">II</span><h4>Preparation is unequal</h4><p>Household income is associated with sharply different tutoring participation and expenditure, although spending does not mechanically determine achievement.</p><a class="text-link" href="#/inequality">Evidence →</a></div>
+            <div class="card proposition-card"><span class="proposition-number">III</span><h4>Well-being needs its own measure</h4><p>Stress, sleep and life satisfaction reveal dimensions of educational life that examination scores cannot capture — and cannot, by themselves, causally explain.</p><a class="text-link" href="#/wellbeing">Evidence →</a></div>
+          </div>
+
+          <details class="card research-note">
+            <summary>Research note · How to read “cost”</summary>
+            <div class="note-content">
+              <p>This project treats cost as three related but distinct phenomena: <strong>financial expenditure</strong>, <strong>time and well-being</strong>, and <strong>unequal access to valued educational support</strong>. It does not estimate a single monetary price for an examination grade, nor does it claim that every student experiences tutoring negatively. Official survey associations are reported as associations; causal language is reserved for what the research design can support.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- ================= HISTORY ================= -->
+        <section class="view" id="view-history" data-view="history" data-title="History &amp; culture" data-eyebrow="02 · Historical and cultural background" aria-labelledby="history-h" hidden>
+          <div class="view-head">
+            <h2 id="history-h">How competition became institutional</h2>
+            <p class="view-lede">Seven sourced moments show a recurring pattern: selection moves, demand adapts, and policy responds. Select a year to inspect the evidence.</p>
+          </div>
+
+          <div class="card timeline-card">
+            <div class="timeline-controls" aria-label="Timeline controls">
+              <button class="icon-button" id="timeline-prev" type="button" aria-label="Previous timeline event">←</button>
+              <div class="timeline-years" id="timeline-years" role="tablist" aria-label="Choose a historical event"></div>
+              <button class="icon-button" id="timeline-next" type="button" aria-label="Next timeline event">→</button>
+            </div>
+            <div class="timeline-panel" id="timeline-panel" role="tabpanel" aria-live="polite">
+              <p class="timeline-year" id="timeline-year">1968</p>
+              <div>
+                <p class="eyebrow" id="timeline-kicker">Equalising access</p>
+                <h3 id="timeline-event-title">No Middle School Entrance Exam Policy</h3>
+                <p id="timeline-description">The Ministry of Education proposed eliminating middle-school entrance examinations to normalise elementary education, reduce school disparities and lessen families’ shadow-education burdens. Implementation began in Seoul in 1969 and reached nationwide coverage in 1971.</p>
+                <a class="source-link" id="timeline-source" href="https://doi.org/10.1007/s12564-009-9064-6" target="_blank" rel="noopener noreferrer">Source · Lee, Lee &amp; Jang (2010) ↗</a>
+              </div>
+              <p class="timeline-count" id="timeline-count">01 / 07</p>
+            </div>
+            <p class="interaction-hint">Use the year buttons, previous/next controls, or left/right arrow keys.</p>
+            <noscript><p class="noscript-note">Enable JavaScript to operate the timeline. The essay and all source links remain available without it.</p></noscript>
+          </div>
+
+          <h3 class="view-subheading">Why families compete: three scholarly readings</h3>
+          <div class="grid-3">
+            <div class="card context-card">
+              <p class="eyebrow">Seth (2002) · Historical monograph · S11</p>
+              <h4>Education fever, not timeless Confucianism</h4>
+              <p>After 1945, Korea moved from limited formal schooling to near-universal literacy and mass secondary and higher education. Seth explains the resulting “education fever” through an interaction of inherited status values and newer egalitarian aspirations — with expansion supplying a skilled workforce while examination competition and private tutoring generated substantial family costs.</p>
+              <a class="source-link" href="https://uhpress.hawaii.edu/title/education-fever-society-politics-and-the-pursuit-of-schooling-in-south-korea/" target="_blank" rel="noopener noreferrer">Publisher record ↗</a>
+            </div>
+            <div class="card context-card">
+              <p class="eyebrow">Sorensen (1994) · Comparative sociology · S10</p>
+              <h4>Credentials and family standing</h4>
+              <p>Educational level is closely connected to individual and family socioeconomic status, and parental pressure plus competitive examinations motivate achievement. Sorensen also cautions that “Confucian culture” alone cannot explain success: the same cultural heritage previously coexisted with low educational and economic development.</p>
+              <a class="source-link" href="https://doi.org/10.1086/447223" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+            </div>
+            <div class="card context-card">
+              <p class="eyebrow">Byun, Schofer &amp; Kim (2012) · PISA 2000 analysis · S8</p>
+              <h4>What cultural capital does in a test-preparation system</h4>
+              <p>Family socioeconomic status positively predicted cultural capital. Parental objectified cultural capital (for example, books at home) positively predicted Korean reading achievement, while children’s embodied cultural capital had a negative association after controls — a pattern the authors connect to Korea’s standardised curriculum and extensive shadow education. Korea N = 4,982.</p>
+              <a class="source-link" href="https://doi.org/10.1177/0038040712447180" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+            </div>
+          </div>
+
+          <div class="card lesson-strip">
+            <p><strong>The policy lesson of the twentieth century.</strong> The 1980 prohibition drove tutoring underground rather than removing it, and in 2000 the Constitutional Court struck down key bans. Policies aimed only at suppressing supply or competitive examinations did not remove demand (Lee, Lee &amp; Jang, 2010).</p>
+            <a class="text-link" href="#/reform">What follows for reform →</a>
+          </div>
+        </section>
+
+        <!-- ================= ACHIEVEMENT ================= -->
+        <section class="view" id="view-achievement" data-view="achievement" data-title="Academic achievement" data-eyebrow="03 · Verified data — learning outcomes" aria-labelledby="achievement-h" hidden>
+          <div class="view-head">
+            <h2 id="achievement-h">The achievement record is real</h2>
+            <p class="view-lede">A serious critique must preserve these accomplishments. High expectations, skilled teaching and broad access to schooling are not the enemy.</p>
+          </div>
+
+          <div class="grid-2 grid-2-wide">
+            <figure class="card chart-card">
+              <header class="card-header">
+                <p class="eyebrow">Figure 1 · Learning outcomes</p>
+                <h3>Korea vs. OECD mean PISA scores</h3>
+                <p class="card-sub">Score points · 2022 · hover or focus a bar for details</p>
+              </header>
+              <div class="chart-stage">
+                <svg id="pisa-chart" class="data-chart" viewBox="0 0 620 360" role="img" aria-labelledby="pisa-svg-title pisa-svg-desc">
+                  <title id="pisa-svg-title">Korea and OECD mean PISA scores in 2022</title>
+                  <desc id="pisa-svg-desc">Grouped bar chart. Mathematics: Korea 527, OECD 472. Reading: Korea 515, OECD 476. Science: Korea 528, OECD 485.</desc>
+                </svg>
+              </div>
+              <figcaption>
+                <p><strong>Population and method:</strong> 6,454 assessed Korean students in 186 schools, representing about 428,000 fifteen-year-olds; weighted international assessment and background questionnaire.</p>
+                <p class="source-line">Source: <a href="https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/korea_4e0cc43a-en.html" target="_blank" rel="noopener noreferrer">OECD, PISA 2022 Korea country note (S1)</a>.</p>
+              </figcaption>
+              <details class="data-details">
+                <summary>View Figure 1 data</summary>
+                <div class="table-scroll">
+                  <table>
+                    <caption>PISA 2022 mean scores in score points</caption>
+                    <thead><tr><th scope="col">Subject</th><th scope="col">Korea</th><th scope="col">OECD average</th></tr></thead>
+                    <tbody><tr><th scope="row">Mathematics</th><td>527</td><td>472</td></tr><tr><th scope="row">Reading</th><td>515</td><td>476</td></tr><tr><th scope="row">Science</th><td>528</td><td>485</td></tr></tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+
+            <div class="card-stack">
+              <div class="card mini-stat-grid" aria-label="PISA 2022 detail indicators">
+                <div class="mini-stat"><strong>84%</strong><span>reached at least Level 2 in mathematics (OECD: 69%)</span></div>
+                <div class="mini-stat"><strong>23%</strong><span>were top mathematics performers (OECD: 9%)</span></div>
+                <div class="mini-stat"><strong>79%</strong><span>felt they belonged at school (OECD: 75%)</span></div>
+                <div class="mini-stat"><strong>9% / 9%</strong><span>felt lonely / like an outsider (OECD: 16% / 17%)</span></div>
+                <p class="source-line">Source: <a href="https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/korea_4e0cc43a-en.html" target="_blank" rel="noopener noreferrer">OECD, PISA 2022 (S1)</a>.</p>
+              </div>
+
+              <div class="card mini-stat-grid" aria-label="Education at a Glance 2025 indicators">
+                <div class="mini-stat"><strong>5.6%</strong><span>of GDP invested in education, primary through tertiary (OECD: 4.7%)</span></div>
+                <div class="mini-stat"><strong>+31%</strong><span>earnings premium for tertiary-educated workers (OECD: +54%) — an association, not a causal estimate</span></div>
+                <div class="mini-stat"><strong>655 / 842</strong><span>compulsory instruction hours per year, primary / lower secondary (OECD: 804 / 909) — Korean students compensate with substantial learning outside school</span></div>
+                <p class="source-line">Source: <a href="https://www.oecd.org/en/publications/education-at-a-glance-2025_1a3543e2-en/korea_252c9ed2-en.html" target="_blank" rel="noopener noreferrer">OECD, Education at a Glance 2025: Korea (S2)</a>. Reference years vary by indicator.</p>
+              </div>
+            </div>
+          </div>
+
+          <details class="card research-note">
+            <summary>Counterargument preview · Examinations can motivate effort and create common standards</summary>
+            <div class="note-content"><p>Demanding assessments can make expectations transparent and allow students from modest backgrounds to demonstrate ability, and private tutoring may provide remediation unavailable at school. Weakening standards could therefore sacrifice achievement without equalising opportunity. The full objection — and this project’s response — is on the <a href="#/balance">balance sheet</a>.</p></div>
+          </details>
+        </section>
+
+        <!-- ================= PRIVATE EDUCATION ================= -->
+        <section class="view" id="view-private" data-view="private" data-title="Private education costs" data-eyebrow="04 · Verified data — the private market" aria-labelledby="private-h" hidden>
+          <div class="view-head">
+            <h2 id="private-h">Decline in the aggregate, persistence per participant</h2>
+            <p class="view-lede">Official surveys establish scale and direction. They do not, on their own, identify the causal effect of tutoring on achievement or well-being.</p>
+          </div>
+
+          <div class="grid-2 grid-2-wide">
+            <figure class="card chart-card">
+              <header class="card-header">
+                <p class="eyebrow">Figure 2 · Private education</p>
+                <h3>Official indicators, 2024 vs. 2025</h3>
+                <p class="card-sub">Elementary, middle and high-school students</p>
+              </header>
+              <div class="chart-controls">
+                <label>Indicator
+                  <select id="private-metric">
+                    <option value="total">Total expenditure</option>
+                    <option value="participation">Participation rate</option>
+                    <option value="hours">Weekly participation hours</option>
+                    <option value="perStudent">Monthly spend per student</option>
+                    <option value="perParticipant">Monthly spend per participant</option>
+                  </select>
+                </label>
+                <label>View
+                  <select id="private-year">
+                    <option value="compare">Compare 2024 &amp; 2025</option>
+                    <option value="2024">2024 only</option>
+                    <option value="2025">2025 only</option>
+                  </select>
+                </label>
+              </div>
+              <div class="chart-stage">
+                <svg id="private-chart" class="data-chart" viewBox="0 0 620 330" role="img" aria-labelledby="private-svg-title private-svg-desc">
+                  <title id="private-svg-title">Private education indicators in South Korea</title>
+                  <desc id="private-svg-desc">Interactive bar chart comparing verified private-education indicators for 2024 and 2025. A data table follows the chart.</desc>
+                </svg>
+              </div>
+              <p class="chart-readout" id="private-readout" aria-live="polite">Total expenditure fell from 29.2 trillion won in 2024 to 27.5 trillion won in 2025.</p>
+              <figcaption>
+                <p id="private-method"><strong>Indicator:</strong> Total annual private-education expenditure, trillion won. “Private education” includes academies, individual/group tutoring, online instruction and other paid learning — not hagwon attendance alone.</p>
+                <p class="source-line">Sources: <a href="https://mods.go.kr/board.es?mid=a20111020000&amp;bid=11758&amp;act=view&amp;list_no=436035&amp;tag=&amp;nPage=1&amp;ref_bid=" target="_blank" rel="noopener noreferrer">Statistics Korea, 2024 survey (S3)</a>; <a href="https://mods.go.kr/board.es?act=view&amp;bid=11758&amp;list_no=444220&amp;mid=a20111020000" target="_blank" rel="noopener noreferrer">Ministry of Data and Statistics, 2025 survey (S4)</a>.</p>
+              </figcaption>
+              <details class="data-details">
+                <summary>View Figure 2 data</summary>
+                <div class="table-scroll">
+                  <table>
+                    <caption>Official private-education indicators, 2024 and 2025</caption>
+                    <thead><tr><th scope="col">Indicator</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Total expenditure (trillion won)</th><td>29.2</td><td>27.5</td></tr>
+                      <tr><th scope="row">Participation rate (%)</th><td>80.0</td><td>75.7</td></tr>
+                      <tr><th scope="row">Weekly hours per student</th><td>7.6</td><td>7.1</td></tr>
+                      <tr><th scope="row">Monthly spend per student (thousand won)</th><td>474</td><td>458</td></tr>
+                      <tr><th scope="row">Monthly spend per participant (thousand won)</th><td>592</td><td>604</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+              <button class="text-button" id="download-data" type="button">Download chart data as CSV <span aria-hidden="true">↓</span></button>
+            </figure>
+
+            <div class="card-stack">
+              <figure class="card chart-card">
+                <header class="card-header">
+                  <p class="eyebrow">Figure 2b · Participation by school level</p>
+                  <h3>Private education narrows as students age</h3>
+                  <p class="card-sub">Participation rate · percent · 2024</p>
+                </header>
+                <div class="chart-stage chart-stage-short">
+                  <svg id="level-chart" class="data-chart" viewBox="0 0 620 260" role="img" aria-labelledby="level-svg-title level-svg-desc">
+                    <title id="level-svg-title">Private education participation by school level, 2024</title>
+                    <desc id="level-svg-desc">Bar chart. Elementary: 87.7 percent. Middle: 78.0 percent. High school: 67.3 percent.</desc>
+                  </svg>
+                </div>
+                <figcaption>
+                  <p class="source-line">Source: <a href="https://mods.go.kr/board.es?mid=a20111020000&amp;bid=11758&amp;act=view&amp;list_no=436035&amp;tag=&amp;nPage=1&amp;ref_bid=" target="_blank" rel="noopener noreferrer">Statistics Korea, 2024 survey (S3)</a>.</p>
+                </figcaption>
+                <details class="data-details">
+                  <summary>View Figure 2b data</summary>
+                  <div class="table-scroll">
+                    <table>
+                      <caption>Private-education participation by school level, 2024 · percent of students</caption>
+                      <thead><tr><th scope="col">School level</th><th scope="col">Participation rate (%)</th><th scope="col">Year</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">Elementary</th><td>87.7</td><td>2024</td></tr>
+                        <tr><th scope="row">Middle</th><td>78.0</td><td>2024</td></tr>
+                        <tr><th scope="row">High school</th><td>67.3</td><td>2024</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </figure>
+
+              <div class="card mini-stat-grid" aria-label="Private education context indicators">
+                <div class="mini-stat"><strong>5.13m → 5.02m</strong><span>represented student population, 2024 → 2025 (−2.3%): the 2024 record was not simply enrolment growth</span></div>
+                <div class="mini-stat"><strong>₩793k</strong><span>monthly spend per participating high-school student, 2025 — the highest of any level</span></div>
+                <div class="mini-stat"><strong>+50.9%</strong><span>rise in average monthly private-education spending per student, 2017–2022, as reported by the Ministry of Education’s 2023 plan (S12)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <details class="card research-note">
+            <summary>Research note · What counts as “private education”</summary>
+            <div class="note-content"><p>The official survey category covers academies (hagwon), individual and group tutoring, online instruction and other paid learning — including arts and physical education. It is broader than “cram school attendance,” weekly hours are averaged across all students (including zero hours), and income bands are nominal, not adjusted for household size. The English releases do not report final achieved sample sizes, so none is invented here.</p></div>
+          </details>
+        </section>
+
+        <!-- ================= WELL-BEING ================= -->
+        <section class="view" id="view-wellbeing" data-view="wellbeing" data-title="Student well-being" data-eyebrow="05 · The human cost" aria-labelledby="wellbeing-h" hidden>
+          <div class="view-head">
+            <h2 id="wellbeing-h">A high score is not a childhood</h2>
+            <p class="view-lede">National health data reveal a concerning context. They do not prove that schoolwork caused each response — and that distinction is part of the argument’s honesty.</p>
+          </div>
+
+          <div class="grid-2 grid-2-wide">
+            <figure class="card chart-card">
+              <header class="card-header">
+                <p class="eyebrow">Figure 3 · Mental health and sleep</p>
+                <h3>2025 Korea Youth Risk Behavior Survey</h3>
+                <p class="card-sub">Percent of middle- and high-school students · by sex · hover or focus a bar</p>
+              </header>
+              <div class="chart-stage">
+                <svg id="wellbeing-chart" class="data-chart" viewBox="0 0 620 360" role="img" aria-labelledby="wellbeing-svg-title wellbeing-svg-desc">
+                  <title id="wellbeing-svg-title">Stress, depressive symptoms and sleep sufficiency among Korean students, 2025</title>
+                  <desc id="wellbeing-svg-desc">Grouped bar chart by sex. Perceived high stress: boys 32.9 percent, girls 50.3 percent. Depressive symptoms: boys 21.7 percent, girls 29.9 percent. Subjective sleep sufficiency: boys 28.3 percent, girls 16.9 percent.</desc>
+                </svg>
+              </div>
+              <figcaption>
+                <p><strong>Population and method:</strong> 54,170 participating students (93.9% response) in 800 middle and high schools; anonymous self-administered online survey conducted in class, 9 June – 11 July 2025. Sleep duration is calculated from reported bed and wake times. The stress item measures general daily stress, <strong>not</strong> stress caused specifically by examinations or tutoring.</p>
+                <p class="source-line">Source: <a href="https://www.kdca.go.kr/bbs/kdca/42/240794/download.do" target="_blank" rel="noopener noreferrer">KDCA, 2025 Korea Youth Risk Behavior Survey (S5)</a>.</p>
+              </figcaption>
+              <details class="data-details">
+                <summary>View Figure 3 data</summary>
+                <div class="table-scroll">
+                  <table>
+                    <caption>2025 Korea Youth Risk Behavior Survey — selected indicators, percent</caption>
+                    <thead><tr><th scope="col">Indicator</th><th scope="col">Boys</th><th scope="col">Girls</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Perceived high stress (“a lot” / “very much”)</th><td>32.9</td><td>50.3</td></tr>
+                      <tr><th scope="row">Depressive symptoms (≥2 weeks, disrupting daily life, past 12 months)</th><td>21.7</td><td>29.9</td></tr>
+                      <tr><th scope="row">Subjective sleep sufficiency</th><td>28.3</td><td>16.9</td></tr>
+                      <tr><th scope="row">Average weekday sleep (hours)</th><td>6.6</td><td>5.9</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+
+            <div class="card-stack">
+              <div class="card mini-stat-grid" aria-label="Sleep and life-satisfaction indicators">
+                <div class="mini-stat"><strong>6.6h / 5.9h</strong><span>average weekday sleep, boys / girls (KDCA 2025 · S5)</span></div>
+                <div class="mini-stat"><strong>22%</strong><span>of Korean 15-year-olds rated life satisfaction 0–4 on a 0–10 scale (OECD: 18%; Korea 2018: 23%) — PISA 2022 · S1</span></div>
+                <div class="mini-stat"><strong>56 vs. 62</strong><span>Korean and US seniors in Lee &amp; Larson’s time-sampling study: more schoolwork, less discretionary activity, more negative daily affect among Korean participants (2000 · S6)</span></div>
+              </div>
+
+              <div class="card mechanism-card">
+                <p class="eyebrow">Mechanism, not national prevalence</p>
+                <h4>What time-sampling research adds</h4>
+                <p>Lee and Larson’s study is valuable because it is explanatory: it shows how examination preparation can displace leisure and structure emotional experience. Its small, historical samples cannot estimate conditions for Korean adolescents in 2026, and no causal national estimate is available.</p>
+                <a class="source-link" href="https://doi.org/10.1023/A:1005160717081" target="_blank" rel="noopener noreferrer">Read the study record · DOI ↗</a>
+              </div>
+
+              <div class="card bounds-card">
+                <p class="eyebrow">Evidentiary boundary</p>
+                <h4>What this project does — and does not — claim</h4>
+                <div class="claim-row"><strong>Supported</strong><p>Private learning occupies substantial time; stress and short sleep are widespread; examination routines can shape daily experience.</p></div>
+                <div class="claim-row"><strong>Not established</strong><p>Tutoring or the CSAT alone causes depression, low life satisfaction or every hour of lost sleep. Family, peers, media, health and economic conditions also matter.</p></div>
+                <div class="claim-row"><strong>Therefore</strong><p>Policy should monitor academic and health outcomes together rather than infer one from the other.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card media-crosslink">
+            <p><strong>Hear it from students.</strong> Three Korean students documented their Suneung preparation for BBC News — including the “10 to 10” hagwon routine and the exhaustion of repetition.</p>
+            <a class="text-link" href="#/media">Watch the verified video (BBC News, 5:00) →</a>
+          </div>
+
+          <details class="card research-note">
+            <summary>Research note · Why belonging complicates the story</summary>
+            <div class="note-content">
+              <p>In PISA 2022, <strong>79%</strong> of Korean students felt they belonged at school (OECD: 75%), while <strong>9%</strong> felt lonely and <strong>9%</strong> like an outsider (OECD: 16% and 17%). At the same time, <strong>22%</strong> rated their life satisfaction from 0–4 on a 0–10 scale (OECD: 18%). These findings rule out a simple story of universal misery. They also show why academic achievement, school relationships and general well-being must remain separate indicators. <a href="https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/korea_4e0cc43a-en.html" target="_blank" rel="noopener noreferrer">OECD source ↗</a></p>
+            </div>
+          </details>
+        </section>
+
+        <!-- ================= INEQUALITY ================= -->
+        <section class="view" id="view-inequality" data-view="inequality" data-title="Inequality of opportunity" data-eyebrow="06 · Unequal opportunity" aria-labelledby="inequality-h" hidden>
+          <div class="view-head">
+            <h2 id="inequality-h">The same examination, different preparation</h2>
+            <p class="view-lede">Private education is not confined to affluent households — but its intensity and reach vary systematically with household income.</p>
+          </div>
+
+          <div class="grid-2 grid-2-wide">
+            <figure class="card chart-card">
+              <header class="card-header">
+                <p class="eyebrow">Figure 4 · Income comparison</p>
+                <h3><span id="income-heading-year">2025</span>: the preparation gap</h3>
+                <p class="card-sub">Households earning ≥8 million won vs. &lt;3 million won monthly</p>
+              </header>
+              <div class="chart-controls income-controls">
+                <fieldset>
+                  <legend>Survey year</legend>
+                  <div class="segmented-control">
+                    <button type="button" data-income-year="2024" aria-pressed="false">2024</button>
+                    <button type="button" data-income-year="2025" aria-pressed="true">2025</button>
+                  </div>
+                </fieldset>
+                <label>Indicator
+                  <select id="income-metric">
+                    <option value="spending">Monthly spend per student</option>
+                    <option value="participation">Participation rate</option>
+                  </select>
+                </label>
+              </div>
+              <div class="chart-stage income-stage">
+                <svg id="income-chart" class="data-chart" viewBox="0 0 650 340" role="img" aria-labelledby="income-svg-title income-svg-desc">
+                  <title id="income-svg-title">Private education by household income</title>
+                  <desc id="income-svg-desc">Interactive comparison of the highest and lowest reported household-income groups. All values are available in the data table below.</desc>
+                </svg>
+              </div>
+              <div class="ratio-callout"><strong id="income-ratio">3.4×</strong><span id="income-ratio-label">monthly spending per student in the highest income group</span></div>
+              <figcaption>
+                <p id="income-method"><strong>Indicator:</strong> Average monthly private-education expenditure per student, thousand won, 2025. Expenditure is averaged across all students in each income group, not only participants. Income bands are nominal and not adjusted for household size.</p>
+                <p class="source-line">Source: <a id="income-source" href="https://mods.go.kr/board.es?act=view&amp;bid=11758&amp;list_no=444220&amp;mid=a20111020000" target="_blank" rel="noopener noreferrer">Ministry of Data and Statistics, 2025 survey (S4), Table 11 ↗</a></p>
+              </figcaption>
+              <details class="data-details">
+                <summary>View Figure 4 data</summary>
+                <div class="table-scroll">
+                  <table>
+                    <caption>Private education by monthly household-income group, 2024 and 2025</caption>
+                    <thead><tr><th scope="col">Year</th><th scope="col">Indicator</th><th scope="col">≥8 million won</th><th scope="col">&lt;3 million won</th><th scope="col">Comparison</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">2024</th><td>Monthly spend per student (thousand won)</td><td>676</td><td>205</td><td>3.3×</td></tr>
+                      <tr><th scope="row">2024</th><td>Participation rate (%)</td><td>87.6</td><td>58.1</td><td>29.5 pp</td></tr>
+                      <tr><th scope="row">2025</th><td>Monthly spend per student (thousand won)</td><td>662</td><td>192</td><td>3.4×</td></tr>
+                      <tr><th scope="row">2025</th><td>Participation rate (%)</td><td>84.9</td><td>52.8</td><td>32.1 pp</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+
+            <div class="card-stack">
+              <div class="card gap-card">
+                <p class="big-number">97 <span>score points</span></p>
+                <h4>The socioeconomic achievement gap</h4>
+                <p>In PISA 2022, socioeconomically advantaged Korean students (the top national quarter) outperformed disadvantaged students (the bottom quarter) by 97 mathematics points. The OECD gap was 93 points, and socioeconomic status explained 13% of Korean score variation (OECD: 15%).</p>
+                <p class="interpretation">This is not evidence that Korea is uniquely unequal. It is evidence that a high-performing, relatively cohesive system still contains a substantial social gradient.</p>
+                <a class="source-link" href="https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/korea_4e0cc43a-en.html" target="_blank" rel="noopener noreferrer">OECD, PISA 2022 · performance gaps (S1) ↗</a>
+              </div>
+
+              <div class="card gap-card">
+                <p class="big-number">85% <span>vs. 45%</span></p>
+                <h4>Intergenerational attainment</h4>
+                <p>Among Korean 25–34-year-olds, 85% of those with at least one tertiary-educated parent had completed tertiary education, compared with 45% of those whose parents did not complete upper-secondary education.</p>
+                <a class="source-link" href="https://www.oecd.org/en/publications/education-at-a-glance-2025_1a3543e2-en/korea_252c9ed2-en.html" target="_blank" rel="noopener noreferrer">OECD, Education at a Glance 2025 (S2) ↗</a>
+              </div>
+
+              <div class="card gap-card">
+                <p class="eyebrow">Why tutoring expenditure matters</p>
+                <h4>Park, Byun &amp; Kim (2011)</h4>
+                <p>Their longitudinal analysis of a Korean seventh-grade cohort found that parents’ efforts to select and monitor private tutoring were significantly associated with higher mathematics and English scores. Family selection into tutoring prevents a simple causal interpretation — but the finding explains why unequal access to this supplementary system is educationally consequential, not mere consumption.</p>
+                <a class="source-link" href="https://doi.org/10.1177/0038040710392719" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= BALANCE ================= -->
+        <section class="view" id="view-balance" data-view="balance" data-title="Achievement vs. well-being" data-eyebrow="07 · Balanced assessment" aria-labelledby="balance-h" hidden>
+          <div class="view-head balance-head">
+            <div>
+              <h2 id="balance-h">Achievement and well-being are not opposites. But neither are they interchangeable.</h2>
+              <p class="view-lede">Switch the lens to weigh the strongest evidence on each side.</p>
+            </div>
+            <div class="segmented-control balance-controls" aria-label="Emphasise evidence">
+              <button type="button" data-balance="achievement" aria-pressed="false">Achievement</button>
+              <button type="button" data-balance="compare" aria-pressed="true">Compare</button>
+              <button type="button" data-balance="wellbeing" aria-pressed="false">Well-being</button>
+            </div>
+          </div>
+          <p class="balance-summary" id="balance-summary" aria-live="polite">Comparing the strongest evidence on both sides: high performance and belonging coexist with low life satisfaction for a substantial minority.</p>
+
+          <div class="balance-grid" id="balance-grid" data-emphasis="compare">
+            <article class="card balance-panel achievement-panel">
+              <p class="eyebrow">The case for achievement</p>
+              <h3>What the system gets right</h3>
+              <ul class="evidence-list">
+                <li><strong>84%</strong><span>reached at least baseline mathematics proficiency in PISA 2022; 23% were top performers.</span></li>
+                <li><strong>71%</strong><span>of 25–34-year-olds had completed tertiary education, the OECD’s highest share.</span></li>
+                <li><strong>79%</strong><span>felt they belonged at school, above the OECD average of 75%.</span></li>
+              </ul>
+              <p class="interpretation">A serious critique must preserve these accomplishments. High expectations, skilled teaching and broad access to schooling are not the enemy.</p>
+            </article>
+            <article class="card balance-panel wellbeing-panel">
+              <p class="eyebrow">The case for a broader measure</p>
+              <h3>What the headline leaves out</h3>
+              <ul class="evidence-list">
+                <li><strong>22%</strong><span>reported low life satisfaction in PISA 2022, compared with 18% across the OECD.</span></li>
+                <li><strong>50.3%</strong><span>of girls and 32.9% of boys reported high stress in the 2025 national youth survey.</span></li>
+                <li><strong>3.4×</strong><span>separated the highest and lowest income groups’ monthly private-education spending per student in 2025.</span></li>
+              </ul>
+              <p class="interpretation">These indicators do not negate the achievement column. They demonstrate why achievement alone cannot answer a question about welfare and opportunity.</p>
+            </article>
+          </div>
+          <p class="source-line balance-source">Sources: <a href="https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/korea_4e0cc43a-en.html" target="_blank" rel="noopener noreferrer">OECD PISA 2022 (S1)</a>; <a href="https://www.oecd.org/en/publications/education-at-a-glance-2025_1a3543e2-en/korea_252c9ed2-en.html" target="_blank" rel="noopener noreferrer">OECD EAG 2025 (S2)</a>; <a href="https://www.kdca.go.kr/bbs/kdca/42/240794/download.do" target="_blank" rel="noopener noreferrer">KDCA 2025 (S5)</a>; <a href="https://mods.go.kr/board.es?act=view&amp;bid=11758&amp;list_no=444220&amp;mid=a20111020000" target="_blank" rel="noopener noreferrer">MODS 2025 (S4)</a>.</p>
+
+          <div class="grid-2 counterargument">
+            <details class="card research-note">
+              <summary>Counterargument · Examinations can motivate effort and create common standards</summary>
+              <div class="note-content"><p>Demanding assessments can make expectations transparent and allow students from modest backgrounds to demonstrate ability. Private tutoring may also provide remediation unavailable at school. Weakening standards could therefore sacrifice achievement without equalising opportunity. This objection is strongest when it rejects a wholly negative account; Korea’s high performance and strong belonging support that rejection.</p></div>
+            </details>
+            <details class="card research-note">
+              <summary>Response · Evaluate the examination and its surrounding market together</summary>
+              <div class="note-content"><p>A common test does not guarantee common preparation. When higher-income households purchase substantially more supplementary learning, and parental management of that learning is associated with higher scores, formal equality coexists with unequal conditions. The appropriate response is not to abandon standards but to reduce resource-based differences in effective preparation and judge health and time use as outcomes in their own right.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================= REFORM ================= -->
+        <section class="view" id="view-reform" data-view="reform" data-title="Reform &amp; policy" data-eyebrow="08 · Reform and future implications" aria-labelledby="reform-h" hidden>
+          <div class="view-head">
+            <h2 id="reform-h">Keep the learning. Change the terms.</h2>
+            <p class="view-lede">Prohibition alone did not remove demand. The more promising task is to make high-quality public support accessible — and to evaluate reforms by distribution and well-being, not spending totals alone.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card policy-column">
+              <p class="eyebrow">Existing policy · Intentions, not evaluated effects</p>
+              <h3>Already on the agenda: the Ministry’s 2023 plan</h3>
+              <p class="column-intro">The Ministry of Education’s <em>Plan to Reduce Private Education</em> (26 June 2023) is a policy document, not an independent outcome evaluation. It reports identifying <strong>22 “killer question” examples</strong> in recent examinations and mock assessment, notes that average monthly private-education spending per student rose <strong>50.9% between 2017 and 2022</strong>, and sets out measures including:</p>
+              <ul class="policy-list">
+                <li><span>01</span><div><strong>Curriculum-aligned assessment</strong><p>Remove curriculum-external “killer questions,” monitor the CSAT fairly and involve teachers in item development.</p></div></li>
+                <li><span>02</span><div><strong>Public alternatives</strong><p>Expand free EBS provision, supplementary instruction, Neulbom School, and arts and physical-education opportunities.</p></div></li>
+                <li><span>03</span><div><strong>Market enforcement</strong><p>Act against private-education cartels and practices that exploit parental anxiety.</p></div></li>
+              </ul>
+              <a class="source-link" href="https://english.moe.go.kr/boardCnts/viewRenewal.do?m=0202&amp;s=english&amp;page=19&amp;boardID=265&amp;boardSeq=95529&amp;lev=0&amp;opType=N" target="_blank" rel="noopener noreferrer">Ministry of Education · Plan to Reduce Private Education (S12) ↗</a>
+            </article>
+
+            <article class="card recommendation-column">
+              <p class="eyebrow">This project’s synthesis · Recommendations</p>
+              <h3>Four conditions for credible reform</h3>
+              <ol class="recommendation-list">
+                <li><span>1</span><div><strong>Measure distribution, not only totals.</strong><p>Evaluate spending and participation by income, region and school level alongside learning outcomes. The 2025 aggregate decline can coexist with record spending per participant.</p></div></li>
+                <li><span>2</span><div><strong>Fund effective public supplementation.</strong><p>Target remediation and enrichment toward underserved students. Supplementary learning can have value; unequal access is the problem.</p></div></li>
+                <li><span>3</span><div><strong>Make health an outcome.</strong><p>Track sleep, stress and discretionary time with independent evaluation. Do not claim success from expenditure or test scores alone.</p></div></li>
+                <li><span>4</span><div><strong>Anticipate displacement.</strong><p>Monitor new admissions-consulting and test-preparation markets rather than assuming that changing one examination eliminates demand.</p></div></li>
+              </ol>
+              <p class="interpretation">These four recommendations are this project’s own synthesis, built on the historical finding that prohibition fails (Lee, Lee &amp; Jang, S9) and the distributional evidence above. They are not claims about measured policy effects.</p>
+            </article>
+          </div>
+
+          <div class="card future-note">
+            <p class="eyebrow">Future implication</p>
+            <h3>The 2025 decline is an opening, not a verdict.</h3>
+            <p>Total expenditure and participation fell, but spending per participant reached a record. Without longitudinal, income-sensitive evaluation, policymakers cannot know whether lower aggregates reflect durable public-capacity gains, demographic change, household choices or a combination of factors. The next test is whether opportunity and well-being improve together.</p>
+          </div>
+        </section>
+
+        <!-- ================= MEDIA ================= -->
+        <section class="view" id="view-media" data-view="media" data-title="Video evidence" data-eyebrow="09 · Sourced video record" aria-labelledby="media-h" hidden>
+          <div class="view-head">
+            <h2 id="media-h">Three verified videos, fully sourced</h2>
+            <p class="view-lede">Journalism from established international broadcasters, used for qualitative context only. No statistic in this project is taken from a video.</p>
+          </div>
+
+          <div class="card media-criteria">
+            <div>
+              <p class="eyebrow">Selection &amp; use</p>
+              <h3>How video evidence is handled here</h3>
+              <p>Each video was opened on YouTube and its title, channel, upload date and duration recorded (catalogued as S13–S15 in <a href="#/sources">Sources &amp; Method</a> and in the research source database). Videos are classified as media sources (P3 tier): they carry student and teacher voices that surveys cannot, but they are not peer-reviewed and their framing claims — for example, a broadcaster’s assertion about suicide rates — are reported as the broadcaster’s framing, not as verified statistics of this project.</p>
+            </div>
+            <p class="offline-note"><strong>Click to load:</strong> no YouTube request is made until you select a video. Streaming requires internet; every other topic works offline.</p>
+          </div>
+          <noscript><p class="noscript-note">JavaScript is needed to load a video after your click. Each original YouTube link remains available in its citation.</p></noscript>
+
+          <div class="video-grid">
+            <figure class="card video-card video-featured">
+              <div class="video-frame">
+                <button class="video-load" type="button" data-video-id="XLDqRRp_ERQ" data-video-title="South Korean students prepare for eight-hour 'hardest exam in the world' — BBC News" aria-label="Load BBC News video: South Korean students prepare for the Suneung">
+                  <span class="video-load-icon" aria-hidden="true">▶</span>
+                  <span class="video-load-copy"><strong>Load BBC News video</strong><span>5:00 · Korean with English subtitles</span><small>Click to connect to YouTube. No video request is made before you choose.</small></span>
+                </button>
+              </div>
+              <figcaption>
+                <p class="eyebrow">S13 · BBC News · Student voices</p>
+                <h3>“I wanted to cry and quit everything”</h3>
+                <dl class="video-meta">
+                  <div><dt>Channel</dt><dd>BBC News (YouTube)</dd></div>
+                  <div><dt>Uploaded</dt><dd>18 November 2021</dd></div>
+                  <div><dt>Duration</dt><dd>5:00</dd></div>
+                  <div><dt>Language</dt><dd>Korean with English subtitles</dd></div>
+                </dl>
+                <p><strong>What it shows:</strong> three Korean students documented their own journey preparing for the Suneung, describing the “10 to 10” hagwon routine (10 a.m. to 10 p.m.), the exhaustion of repeating the same schedule, and the fear that failing the exam means being “a worthless person” — as well as the confidence of finishing.</p>
+                <p><strong>How this project uses it:</strong> qualitative context for the <a href="#/wellbeing">well-being</a> topic — the daily texture behind the KDCA and PISA indicators. The companion BBC article is <a href="https://www.bbc.com/news/world-asia-59328010" target="_blank" rel="noopener noreferrer">“South Korea’s Suneung exams: ‘I wanted to cry and quit everything’” ↗</a>.</p>
+                <p class="citation-line">MLA 9: BBC News. “South Korean Students Prepare for Eight-Hour ‘Hardest Exam in the World.’” <em>YouTube</em>, 18 Nov. 2021, <a href="https://www.youtube.com/watch?v=XLDqRRp_ERQ" target="_blank" rel="noopener noreferrer">www.youtube.com/watch?v=XLDqRRp_ERQ</a>.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="card video-card">
+              <div class="video-frame">
+                <button class="video-load" type="button" data-video-id="zBQWhOSDykk" data-video-title="School, pressure and innovative education — Founders Valley (1/5), DW Documentary" aria-label="Load DW Documentary video: School, pressure and innovative education">
+                  <span class="video-load-icon" aria-hidden="true">▶</span>
+                  <span class="video-load-copy"><strong>Load DW Documentary video</strong><span>26:01 · English and Korean with subtitles</span><small>Click to connect to YouTube. No video request is made before you choose.</small></span>
+                </button>
+              </div>
+              <figcaption>
+                <p class="eyebrow">S14 · DW Documentary · System portrait</p>
+                <h3>School, pressure &amp; innovative education</h3>
+                <dl class="video-meta">
+                  <div><dt>Channel</dt><dd>DW Documentary (YouTube)</dd></div>
+                  <div><dt>Uploaded</dt><dd>24 November 2018</dd></div>
+                  <div><dt>Duration</dt><dd>26:01</dd></div>
+                  <div><dt>Language</dt><dd>English and Korean with subtitles</dd></div>
+                </dl>
+                <p><strong>What it shows:</strong> a long-form report on Korea’s high-pressure system — 16-hour study days, online cram schools, celebrity instructors — following a German entrepreneur visiting EdTech startups that respond to it. The publisher also released a shorter cut, <a href="https://www.dw.com/en/south-korea-the-price-of-success/video-46276003" target="_blank" rel="noopener noreferrer">“South Korea – the price of success” (DW, 2019) ↗</a>.</p>
+                <p><strong>How this project uses it:</strong> context for the <a href="#/history">historical</a> and <a href="#/reform">reform</a> topics. Note: the video’s description attributes soaring youth suicide rates to the education system; that is the broadcaster’s framing claim and is <em>not</em> adopted as a statistic here — this project verified no examination-specific suicide series and uses none.</p>
+                <p class="citation-line">MLA 9: DW Documentary. “School, Pressure &amp; Innovative Education — Founders Valley (1/5).” <em>YouTube</em>, 24 Nov. 2018, <a href="https://www.youtube.com/watch?v=zBQWhOSDykk" target="_blank" rel="noopener noreferrer">www.youtube.com/watch?v=zBQWhOSDykk</a>.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="card video-card">
+              <div class="video-frame">
+                <button class="video-load" type="button" data-video-id="z2UnEGhflsE" data-video-title="Half a million South Koreans attend nationwide exam — Reuters" aria-label="Load Reuters video: Half a million South Koreans attend nationwide exam">
+                  <span class="video-load-icon" aria-hidden="true">▶</span>
+                  <span class="video-load-copy"><strong>Load Reuters video</strong><span>1:24 · Korean with English description</span><small>Click to connect to YouTube. No video request is made before you choose.</small></span>
+                </button>
+              </div>
+              <figcaption>
+                <p class="eyebrow">S15 · Reuters · Exam-day scale</p>
+                <h3>Half a million South Koreans attend nationwide exam</h3>
+                <dl class="video-meta">
+                  <div><dt>Channel</dt><dd>Reuters (YouTube)</dd></div>
+                  <div><dt>Uploaded</dt><dd>16 November 2023</dd></div>
+                  <div><dt>Duration</dt><dd>1:24</dd></div>
+                  <div><dt>Language</dt><dd>Korean with English description</dd></div>
+                </dl>
+                <p><strong>What it shows:</strong> news footage of the 2023 CSAT — the first in four years held free of pandemic rules — with roughly half a million candidates and parents outside test sites.</p>
+                <p><strong>How this project uses it:</strong> scale and atmosphere of exam day; a visual anchor for the <a href="#/history">timeline</a> and <a href="#/question">central question</a>. It carries no statistics used in this project.</p>
+                <p class="citation-line">MLA 9: Reuters. “Half a Million South Koreans Attend Nationwide Exam.” <em>YouTube</em>, 16 Nov. 2023, <a href="https://www.youtube.com/watch?v=z2UnEGhflsE" target="_blank" rel="noopener noreferrer">www.youtube.com/watch?v=z2UnEGhflsE</a>.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= CONCLUSION ================= -->
+        <section class="view" id="view-conclusion" data-view="conclusion" data-title="Conclusion" data-eyebrow="10 · Conclusion" aria-labelledby="conclusion-h" hidden>
+          <div class="view-head">
+            <h2 id="conclusion-h">A successful education system should not require childhood to be treated as an examination emergency.</h2>
+          </div>
+
+          <div class="grid-2">
+            <div class="card conclusion-lead-card">
+              <p class="eyebrow">The answer</p>
+              <p class="conclusion-lead">A qualified yes: South Korea’s pursuit of academic excellence has generated real achievement, but privately financed competition distributes opportunity unequally and extended learning routines carry costs that scores do not capture.</p>
+            </div>
+            <div class="card">
+              <p class="eyebrow">What the finding is not</p>
+              <p>This is not a claim that learning harms students, that tutoring is always ineffective, or that Korea is uniquely unequal. It is a claim about the standard of evidence: a credible account of success must include the distribution of educational support and the quality of students’ lives.</p>
+              <p>The task is therefore not to choose between excellence and humanity. It is to preserve rigorous learning while ensuring that a child’s health and a family’s income do not determine the price of demonstrating ability.</p>
+            </div>
+          </div>
+
+          <div class="card conclusion-cta">
+            <div class="hero-actions">
+              <a class="button button-primary" href="essay.html">Read the 1,194-word essay <span aria-hidden="true">↗</span></a>
+              <a class="button button-ghost" href="#/engage">Test your understanding</a>
+              <a class="button button-ghost" href="#/sources">Inspect sources &amp; method</a>
+              <a class="button button-ghost" href="#/overview">Back to the overview</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= YOUR TURN ================= -->
+        <section class="view" id="view-engage" data-view="engage" data-title="Your turn" data-eyebrow="11 · Interactive learning lab" aria-labelledby="engage-h" hidden>
+          <div class="view-head">
+            <h2 id="engage-h">Don’t just read the evidence. Use it.</h2>
+            <p class="view-lede">Check your understanding, compare possible reforms and leave with a short brief in your own words. Your answers stay on this device — nothing is uploaded or presented as public opinion.</p>
+          </div>
+
+          <nav class="card engage-jump" aria-label="Activities in this section">
+            <button type="button" data-scroll-target="quiz-card"><span>01</span><strong>Evidence check</strong><small>5 questions · instant feedback</small></button>
+            <button type="button" data-scroll-target="priority-lab"><span>02</span><strong>Reform priorities</strong><small>Choose three · write your rationale</small></button>
+            <button type="button" data-scroll-target="brief-output"><span>03</span><strong>Your brief</strong><small>Save · copy · download</small></button>
+          </nav>
+
+          <div class="engage-layout">
+            <section class="card quiz-card" id="quiz-card" aria-labelledby="quiz-h">
+              <div class="activity-heading">
+                <div>
+                  <p class="eyebrow">Activity 01 · Evidence check</p>
+                  <h3 id="quiz-h">Can you separate evidence from inference?</h3>
+                </div>
+                <span class="activity-badge">5 questions</span>
+              </div>
+              <p>Each question has one best answer. You will get an explanation and the original-source link immediately after checking.</p>
+
+              <div id="quiz-start" class="quiz-start">
+                <p>Test the distinctions that matter most in this project: change versus disappearance, association versus causation, common standards versus equal preparation, and policy intention versus proven effect.</p>
+                <button class="button button-primary" id="quiz-start-button" type="button">Start the evidence check <span aria-hidden="true">→</span></button>
+              </div>
+
+              <form id="quiz-form" hidden>
+                <div class="quiz-meta">
+                  <span id="quiz-count">Question 1 of 5</span>
+                  <span id="quiz-running-score">Score: 0</span>
+                </div>
+                <div class="quiz-track" id="quiz-progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><span id="quiz-progress-bar"></span></div>
+                <fieldset id="quiz-fieldset">
+                  <legend id="quiz-question">Question text</legend>
+                  <div class="quiz-options" id="quiz-options"></div>
+                </fieldset>
+                <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite" hidden></div>
+                <p class="form-message" id="quiz-message" role="alert"></p>
+                <div class="activity-actions">
+                  <button class="button button-primary" id="quiz-check" type="button" disabled>Check answer</button>
+                  <button class="button button-primary" id="quiz-next" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
+                  <button class="text-button" id="quiz-restart-mid" type="button">Restart</button>
+                </div>
+              </form>
+
+              <div class="quiz-result" id="quiz-result" role="status" aria-live="polite" tabindex="-1" hidden>
+                <p class="eyebrow">Your private result</p>
+                <strong class="quiz-score" id="quiz-score">0 / 5</strong>
+                <h4 id="quiz-result-title">Evidence explorer</h4>
+                <p id="quiz-result-copy"></p>
+                <div class="activity-actions">
+                  <button class="button button-primary" id="quiz-retry" type="button">Try again</button>
+                  <button class="button button-ghost" type="button" data-scroll-target="priority-lab">Continue to reform priorities <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+              <noscript><p class="noscript-note">Enable JavaScript to run the quiz. The essay and all sources remain available without it.</p></noscript>
+            </section>
+
+            <section class="card engage-guide" aria-labelledby="engage-guide-h">
+              <p class="eyebrow">A useful rule</p>
+              <h3 id="engage-guide-h">Evidence can support a claim without proving everything around it.</h3>
+              <div class="guide-step"><span>1</span><p><strong>Name the indicator.</strong><br>A total, a rate and a per-participant average can move in different directions.</p></div>
+              <div class="guide-step"><span>2</span><p><strong>Keep the population.</strong><br>PISA covers 15-year-olds; KYRBS covers middle- and high-school students; private-education surveys cover elementary through high school.</p></div>
+              <div class="guide-step"><span>3</span><p><strong>Match the conclusion to the design.</strong><br>National cross-sectional surveys show patterns; they do not isolate the CSAT or tutoring as the cause.</p></div>
+              <a class="text-link" href="#/sources">Review sources and methodology →</a>
+            </section>
+          </div>
+
+          <section class="card priority-lab" id="priority-lab" aria-labelledby="priority-h">
+            <div class="activity-heading">
+              <div>
+                <p class="eyebrow">Activity 02 · Your policy judgement</p>
+                <h3 id="priority-h">Build a balanced reform package</h3>
+              </div>
+              <span class="activity-badge" id="priority-count">0 / 3 selected</span>
+            </div>
+            <p>Choose <strong>exactly three</strong> priorities. There is no simulated score and no claim that your package will produce a particular outcome: the purpose is to make your own trade-offs explicit and connect them to evidence.</p>
+
+            <fieldset class="priority-fieldset">
+              <legend>Reform priorities — select up to three</legend>
+              <div class="priority-options">
+                <label class="priority-option">
+                  <input type="checkbox" name="priority" value="assessment" data-title="Curriculum-aligned, fairly monitored assessment">
+                  <span class="priority-check" aria-hidden="true"></span>
+                  <span><strong>Align assessment with the curriculum</strong><small>Remove curriculum-external “killer questions,” monitor fairness and involve teachers in test design. <em>Existing ministry direction.</em></small></span>
+                </label>
+                <label class="priority-option">
+                  <input type="checkbox" name="priority" value="public" data-title="Free, high-quality public learning alternatives">
+                  <span class="priority-check" aria-hidden="true"></span>
+                  <span><strong>Expand public after-school learning</strong><small>Provide free EBS and school-based alternatives without treating attendance as a measure of success. <em>Existing ministry direction.</em></small></span>
+                </label>
+                <label class="priority-option">
+                  <input type="checkbox" name="priority" value="targeted" data-title="Targeted remediation and enrichment for underserved students">
+                  <span class="priority-check" aria-hidden="true"></span>
+                  <span><strong>Target support by need</strong><small>Direct remediation and enrichment toward underserved students, regions and school levels. <em>Project recommendation.</em></small></span>
+                </label>
+                <label class="priority-option">
+                  <input type="checkbox" name="priority" value="wellbeing" data-title="Independent evaluation of learning, health and discretionary time">
+                  <span class="priority-check" aria-hidden="true"></span>
+                  <span><strong>Measure health and time</strong><small>Evaluate sleep, stress, discretionary time and learning together — not expenditure or scores alone. <em>Project recommendation.</em></small></span>
+                </label>
+                <label class="priority-option">
+                  <input type="checkbox" name="priority" value="enforcement" data-title="Enforcement against exploitative private-education practices">
+                  <span class="priority-check" aria-hidden="true"></span>
+                  <span><strong>Curb exploitative practices</strong><small>Act against cartels and practices that profit from parental anxiety, while recognising that prohibition alone did not remove demand. <em>Ministry direction + historical evidence.</em></small></span>
+                </label>
+                <label class="priority-option">
+                  <input type="checkbox" name="priority" value="displacement" data-title="Monitoring of new admissions and test-preparation markets">
+                  <span class="priority-check" aria-hidden="true"></span>
+                  <span><strong>Watch for displaced competition</strong><small>Monitor new admissions-consulting and preparation markets when examination rules change. <em>Project recommendation.</em></small></span>
+                </label>
+              </div>
+            </fieldset>
+            <p class="form-message" id="priority-message" role="status" aria-live="polite">Select three priorities to generate your brief.</p>
+
+            <div class="priority-workspace">
+              <label class="rationale-field" for="priority-rationale">
+                <span><strong>Your rationale</strong><small>What trade-off are you making, and which evidence would you use to judge success? Maximum 600 characters.</small></span>
+                <textarea id="priority-rationale" rows="6" maxlength="600" placeholder="Example: I would protect rigorous learning while…"></textarea>
+              </label>
+              <div class="character-count" id="character-count">0 / 600</div>
+
+              <section class="brief-output" id="brief-output" aria-labelledby="brief-h">
+                <div class="brief-output-head">
+                  <div><p class="eyebrow">Activity 03 · Your brief</p><h4 id="brief-h">My reform priorities</h4></div>
+                  <span class="privacy-label">Stored only if you choose Save</span>
+                </div>
+                <p class="brief-empty" id="brief-empty">Your three selections will appear here.</p>
+                <ol id="brief-priorities" class="brief-priorities"></ol>
+                <div class="brief-rationale" id="brief-rationale" hidden>
+                  <strong>My rationale</strong>
+                  <p id="brief-rationale-text"></p>
+                </div>
+                <p class="brief-caution">This is your own evidence-informed judgement, not a forecast of policy effects. The sources establish problems and plausible directions; they do not validate this particular package.</p>
+                <div class="activity-actions brief-actions">
+                  <button class="button button-primary" id="save-brief" type="button">Save on this device</button>
+                  <button class="button button-ghost" id="download-brief" type="button">Download .txt</button>
+                  <button class="button button-ghost" id="copy-brief" type="button">Copy brief</button>
+                  <button class="text-button" id="reset-brief" type="button">Clear</button>
+                </div>
+                <p class="saved-status" id="brief-status" role="status" aria-live="polite"></p>
+              </section>
+            </div>
+          </section>
+
+          <div class="card next-discussion">
+            <div>
+              <p class="eyebrow">Take it into class</p>
+              <h3 id="discussion-h">A question worth discussing</h3>
+              <p>If a reform lowers total private-education spending but leaves spending per participant and income gaps unchanged, should it be called a success?</p>
+            </div>
+            <a class="button button-ghost" href="#/balance">Revisit the balanced evidence</a>
+          </div>
+        </section>
+
+        <!-- ================= SOURCES ================= -->
+        <section class="view" id="view-sources" data-view="sources" data-title="Sources &amp; method" data-eyebrow="12 · Sources and methodology" aria-labelledby="sources-h" hidden>
+          <div class="view-head">
+            <h2 id="sources-h">Evidence before argument</h2>
+            <p class="view-lede">All fifteen sources were opened and checked against publisher, government, journal, broadcaster or institutional records. Search snippets were not treated as verification.</p>
+          </div>
+
+          <div class="grid-3 method-grid">
+            <div class="card method-card"><span>01</span><h3>Classify</h3><p>Primary official data and policy are distinguished from peer-reviewed empirical research, broader scholarly interpretation and media sources.</p></div>
+            <div class="card method-card"><span>02</span><h3>Contextualise</h3><p>Indicator, year, unit, population and methodology travel with each statistic. Unlike populations are not silently combined.</p></div>
+            <div class="card method-card"><span>03</span><h3>Qualify</h3><p>Association is not rewritten as causation. Missing sample details and policy outcomes are identified rather than estimated.</p></div>
+          </div>
+
+          <div class="card source-toolbar">
+            <div class="filter-buttons" aria-label="Filter sources by type">
+              <button type="button" data-filter="all" aria-pressed="true">All sources</button>
+              <button type="button" data-filter="official" aria-pressed="false">Official data &amp; policy</button>
+              <button type="button" data-filter="empirical" aria-pressed="false">Peer-reviewed empirical</button>
+              <button type="button" data-filter="context" aria-pressed="false">Scholarly context</button>
+              <button type="button" data-filter="media" aria-pressed="false">Video / media</button>
+            </div>
+            <button class="text-button" id="toggle-notes" type="button" aria-expanded="false">Expand research notes</button>
+          </div>
+          <p class="filter-status" id="filter-status" aria-live="polite">Showing all 15 sources.</p>
+
+          <div class="card works-cited-card">
+            <ol class="works-cited" id="works-cited">
+              <li data-source-type="media"><span class="source-type">Media source · S13</span>BBC News. “South Korean Students Prepare for Eight-Hour ‘Hardest Exam in the World.’” <em>YouTube</em>, 18 Nov. 2021, <a href="https://www.youtube.com/watch?v=XLDqRRp_ERQ" target="_blank" rel="noopener noreferrer">www.youtube.com/watch?v=XLDqRRp_ERQ</a>.</li>
+              <li data-source-type="empirical"><span class="source-type">Peer-reviewed empirical · S8</span>Byun, Soo-yong, et al. “Revisiting the Role of Cultural Capital in East Asian Educational Systems: The Case of South Korea.” <em>Sociology of Education</em>, vol. 85, no. 3, 2012, pp. 219–39. <a href="https://doi.org/10.1177/0038040712447180" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/0038040712447180</a>.</li>
+              <li data-source-type="media"><span class="source-type">Media source · S14</span>DW Documentary. “School, Pressure &amp; Innovative Education — Founders Valley (1/5).” <em>YouTube</em>, 24 Nov. 2018, <a href="https://www.youtube.com/watch?v=zBQWhOSDykk" target="_blank" rel="noopener noreferrer">www.youtube.com/watch?v=zBQWhOSDykk</a>.</li>
+              <li data-source-type="official"><span class="source-type">Primary official data · S5</span>Korea Disease Control and Prevention Agency. <em>Cheongsonyeon geongang haengtae josa 2025-nyeon ju-yo gyeolgwa balpyo</em> [Announcement of the 2025 Korea Youth Risk Behavior Survey Results]. 4 Dec. 2025, <a href="https://www.kdca.go.kr/bbs/kdca/42/240794/download.do" target="_blank" rel="noopener noreferrer">official release PDF</a>.</li>
+              <li data-source-type="context"><span class="source-type">Peer-reviewed policy history · S9</span>Lee, Chong Jae, et al. “The History of Policy Responses to Shadow Education in South Korea: Implications for the Next Cycle of Policy Responses.” <em>Asia Pacific Education Review</em>, vol. 11, no. 1, 2010, pp. 97–108. <a href="https://doi.org/10.1007/s12564-009-9064-6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s12564-009-9064-6</a>.</li>
+              <li data-source-type="empirical"><span class="source-type">Peer-reviewed empirical · S6</span>Lee, Meery, and Reed Larson. “The Korean ‘Examination Hell’: Long Hours of Studying, Distress, and Depression.” <em>Journal of Youth and Adolescence</em>, vol. 29, no. 2, 2000, pp. 249–71. <a href="https://doi.org/10.1023/A:1005160717081" target="_blank" rel="noopener noreferrer">https://doi.org/10.1023/A:1005160717081</a>.</li>
+              <li data-source-type="official"><span class="source-type">Primary official data · S4</span>Ministry of Data and Statistics. <em>Private Education Expenditures Survey of Elementary, Middle and High School Students in 2025</em>. 12 Mar. 2026, <a href="https://mods.go.kr/board.es?act=view&amp;bid=11758&amp;list_no=444220&amp;mid=a20111020000" target="_blank" rel="noopener noreferrer">original release and statistical report</a>.</li>
+              <li data-source-type="official"><span class="source-type">Primary policy document · S12</span>Ministry of Education. <em>Plan to Reduce Private Education</em>. 26 June 2023, <a href="https://english.moe.go.kr/boardCnts/viewRenewal.do?m=0202&amp;s=english&amp;page=19&amp;boardID=265&amp;boardSeq=95529&amp;lev=0&amp;opType=N" target="_blank" rel="noopener noreferrer">original policy release</a>.</li>
+              <li data-source-type="official"><span class="source-type">Primary comparative indicators · S2</span>Organisation for Economic Co-operation and Development. <em>Education at a Glance 2025: Korea</em>. 9 Sept. 2025, <a href="https://www.oecd.org/en/publications/education-at-a-glance-2025_1a3543e2-en/korea_252c9ed2-en.html" target="_blank" rel="noopener noreferrer">original country note</a>.</li>
+              <li data-source-type="official"><span class="source-type">Primary assessment data · S1</span>---. <em>PISA 2022 Results (Volume I and II) – Country Notes: Korea</em>. 5 Dec. 2023, <a href="https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/korea_4e0cc43a-en.html" target="_blank" rel="noopener noreferrer">original country note</a>.</li>
+              <li data-source-type="empirical"><span class="source-type">Peer-reviewed empirical · S7</span>Park, Hyunjoon, et al. “Parental Involvement and Students’ Cognitive Outcomes in Korea: Focusing on Private Tutoring.” <em>Sociology of Education</em>, vol. 84, no. 1, 2011, pp. 3–22. <a href="https://doi.org/10.1177/0038040710392719" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/0038040710392719</a>.</li>
+              <li data-source-type="media"><span class="source-type">Media source · S15</span>Reuters. “Half a Million South Koreans Attend Nationwide Exam.” <em>YouTube</em>, 16 Nov. 2023, <a href="https://www.youtube.com/watch?v=z2UnEGhflsE" target="_blank" rel="noopener noreferrer">www.youtube.com/watch?v=z2UnEGhflsE</a>.</li>
+              <li data-source-type="context"><span class="source-type">Scholarly historical monograph · S11</span>Seth, Michael J. <em>Education Fever: Society, Politics, and the Pursuit of Schooling in South Korea</em>. U of Hawai‘i P, 2002. <a href="https://uhpress.hawaii.edu/title/education-fever-society-politics-and-the-pursuit-of-schooling-in-south-korea/" target="_blank" rel="noopener noreferrer">Publisher record</a>.</li>
+              <li data-source-type="context"><span class="source-type">Peer-reviewed interpretation · S10</span>Sorensen, Clark W. “Success and Education in South Korea.” <em>Comparative Education Review</em>, vol. 38, no. 1, 1994, pp. 10–35. <a href="https://doi.org/10.1086/447223" target="_blank" rel="noopener noreferrer">https://doi.org/10.1086/447223</a>.</li>
+              <li data-source-type="official"><span class="source-type">Primary official data · S3</span>Statistics Korea. <em>Private Education Expenditures Survey of Elementary, Middle and High School Students in 2024</em>. 13 Mar. 2025, <a href="https://mods.go.kr/board.es?mid=a20111020000&amp;bid=11758&amp;act=view&amp;list_no=436035&amp;tag=&amp;nPage=1&amp;ref_bid=" target="_blank" rel="noopener noreferrer">original release and statistical report</a>.</li>
+            </ol>
+          </div>
+
+          <div class="methodology-notes" id="methodology-notes">
+            <details class="card research-note">
+              <summary>Selection and verification protocol</summary>
+              <div class="note-content"><p>Sources were prioritised in this order: Korean official statistics and policy, OECD/PISA data, peer-reviewed empirical research and scholarly historical interpretation. Original pages and attached statistical reports were opened. Exact titles, dates, URLs, findings and limitations were recorded before drafting. The two assignment worksheets supplied with the project were templates, not evidence. The three video sources (S13–S15) were added at the dashboard stage: each YouTube record was opened and its title, channel, upload date and duration verified before embedding.</p></div>
+            </details>
+            <details class="card research-note">
+              <summary>Definitions and comparability</summary>
+              <div class="note-content"><p>“Private education” is the official survey’s broad category of paid supplementary learning and is not interchangeable with hagwon attendance. PISA covers 15-year-olds; the Korean youth health survey covers school-attending middle- and high-school students; private-education expenditure covers elementary through high-school students. Weekly private-education hours in the official table are averaged across all students. The dashboard never averages the sex-stratified health indicators without weights, and never mixes populations in one chart without labelling them.</p></div>
+            </details>
+            <details class="card research-note">
+              <summary>Video sources: role and limits</summary>
+              <div class="note-content"><p>S13–S15 are journalism, not peer-reviewed research. They are used for qualitative context — student voices, classroom and exam-day atmosphere — and are never used for statistics. Framing claims inside the videos or their descriptions (for example, DW’s statement that the system has been “blamed for” youth suicide rates) are attributed to the broadcaster and are not adopted by this project, which verified no examination-specific suicide series.</p></div>
+            </details>
+            <details class="card research-note">
+              <summary>Unavailable or limited evidence</summary>
+              <div class="note-content"><p>The English private-education releases do not state final achieved sample sizes; none is invented. Historical survey-outline targets are not presented as current achieved samples. The Park, Byun and Kim publisher record does not expose a final analytic sample size in the accessible abstract and appendix. The Ministry of Education’s 2023 document describes intended policy, not independently measured effects. The 2025 private-education decline is not attributed to a particular reform without an appropriate evaluation.</p></div>
+            </details>
+          </div>
+
+          <div class="card research-files">
+            <div><p class="eyebrow">Project documentation</p><h3>Audit the work behind the dashboard</h3></div>
+            <a href="research/source-database.md">Verified source database <span>15 records ↗</span></a>
+            <a href="research/evidence-matrix.md">Evidence matrix <span>Claims &amp; limitations ↗</span></a>
+            <a href="research/essay.md">Essay in Markdown <span>MLA 9 ↗</span></a>
+            <a href="research/verification-log.md">Verification log <span>Inspection record ↗</span></a>
+          </div>
+          <p class="verification-date">Source verification completed 4 December 2026 (video records verified the same day). External sources may change after that date.</p>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p><strong>The Cost of Academic Success: South Korea’s Competitive Education System</strong> · Korean Culture university final project · Research, writing and interactive dashboard · 2026</p>
+        <p>Data verified against opened original sources · <a href="#/sources">Sources &amp; method</a> · <a href="essay.html">Full essay</a></p>
+      </footer>
+    </div>
+  </div>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-head">
+      <div><p class="eyebrow">Find your way</p><h2 id="search-title">Search this project</h2></div>
+      <button class="icon-button" id="search-close" type="button" aria-label="Close search">✕</button>
+    </div>
+    <label class="search-field" for="search-input">
+      <span>Topic, indicator or idea</span>
+      <input id="search-input" type="search" placeholder="Try “sleep”, “income” or “reform”" autocomplete="off">
+    </label>
+    <p class="search-status" id="search-status" role="status" aria-live="polite">Browse all topics, or type at least two characters.</p>
+    <div class="search-results" id="search-results"></div>
+    <p class="search-tip">Keyboard: <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </dialog>
+
+  <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
